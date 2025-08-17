@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wireless Leads v4.7.1</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1>Wireless Leads</h1>
+    <div class="right">
+      <span id="whoami" class="pill"></span>
+      <button id="btnStoreProfile" class="btn small">🏬 Store Profile</button>
+      <button id="btnSettings" class="btn small">⚙️</button>
+    </div>
+  </header>
+
+  <nav class="toolbar">
+    <button id="btnHome" class="btn">🏠 Home</button>
+    <button id="btnAdd" class="btn">➕ Add Lead</button>
+    <button id="btnLeads" class="btn">📋 Leads</button>
+    <button id="btnQuotes" class="btn">💲 Quotes</button>
+    <button id="btnDashboard" class="btn">📊 Store Dashboard</button>
+  </nav>
+
+  <main id="content" class="content"></main>
+
+  <!-- Modals -->
+  <dialog id="modalSettings" class="card">
+    <h3>Settings</h3>
+    <div class="grid">
+      <label>Theme
+        <select id="themeMode">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+      <label>Daily Summary Time
+        <input id="dailyTime" type="time" value="18:00" />
+      </label>
+      <button id="btnEnableNotif" class="btn">🔔 Enable Notifications</button>
+    </div>
+    <hr/>
+    <h4>Account</h4>
+    <div id="acctInfo" class="muted"></div>
+    <hr/>
+    <h4>Backup</h4>
+    <div class="row">
+      <button id="btnBackup" class="btn">💾 Manual Backup</button>
+      <button id="btnRestore" class="btn">↩️ Restore</button>
+      <span id="backupInfo" class="muted"></span>
+    </div>
+    <hr/>
+    <h4>Supervisor Tools</h4>
+    <div class="grid">
+      <label>Change Store PIN (Supervisor only)
+        <input id="newStorePin" placeholder="4–6 digits" />
+      </label>
+      <button id="btnChangePin" class="btn danger">Change PIN</button>
+    </div>
+    <div class="row right">
+      <button id="btnCloseSettings" class="btn">Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="modalLogin" class="card">
+    <h3>Sign in / Create Account</h3>
+    <div class="grid">
+      <label>Store PIN
+        <input id="loginPin" placeholder="4–6 digits" />
+      </label>
+      <label>Full Name
+        <input id="loginName" placeholder="e.g., Jordan Smith" />
+      </label>
+      <label>Role
+        <select id="loginRole">
+          <option>Employee</option>
+          <option>Supervisor</option>
+        </select>
+      </label>
+    </div>
+    <p class="muted">If this is the first time, the PIN will create a new store. Share this PIN with your team.</p>
+    <div class="row right">
+      <button id="btnDoLogin" class="btn primary">Continue</button>
+    </div>
+  </dialog>
+
+  <dialog id="modalStoreProfile" class="card">
+    <h3>🏬 Store Profile</h3>
+    <div id="storeProfileBody" class="grid"></div>
+    <div class="row right">
+      <button id="btnCloseStoreProfile" class="btn">Close</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
